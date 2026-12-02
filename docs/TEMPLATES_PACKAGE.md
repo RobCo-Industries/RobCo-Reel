@@ -34,7 +34,7 @@ flowchart LR
 
 ## The checker
 
-`make templates-package-check` runs Pip-OS's `tools/sdk_package.py check` on the archive, unchanged. The `name` in `sdk.json` picks its `templates` rules, described in Pip-OS's [SDK_PACKAGE.md](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/docs/SDK_PACKAGE.md#rules-of-a-kind). It checks:
+`make templates-package-check` runs Pip-OS's `tools/sdk_package.py check` on the archive, unchanged. That tool runs RobCo-Core's checker, and the `name` in `sdk.json` picks its `templates` rules, described in Pip-OS's [SDK_PACKAGE.md](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/docs/SDK_PACKAGE.md#the-checker). It checks:
 
 - The file name against the `name` and `version` of `sdk.json`, and every entry name.
 - The fields of `sdk.json`: no `abi`, `tools` or `firmware`, the three `formats`, `built_from` with `RobCo-Reel` alone, MIT for every path.

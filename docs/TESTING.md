@@ -39,7 +39,7 @@ sequenceDiagram
 
 1. Waits for the tape's line `tape: ready`.
 2. Compares a capture of the screen with `templates/holotape-c/tests/golden/start/ready.png`, pixel for pixel. Every board compares with the same image.
-3. Presses SELECT and waits for `ev=ready`.
+3. Pushes the list knob with the script key `dial_push` and waits for `ev=ready`.
 4. Checks that the launcher logged exit status 0 and that no exception marker was printed.
 
 To write the golden image again, run the test once on one board with `REEL_UPDATE_GOLDEN=1`, look at the image, then run all four boards without it.
