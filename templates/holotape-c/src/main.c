@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /*
  * A holotape in C. It draws one screen, logs "tape: ready" once the
- * screen is up, then waits. SELECT ends the tape with status 0.
+ * screen is up, then waits. A push of the list knob, a click or a long
+ * push, ends the tape with status 0.
  *
  * The screen depends only on this code and on the scheme colour that
  * pip_gfx_info gives, so it looks the same on every board.
@@ -38,7 +39,7 @@ static void draw_screen(void)
     pip_draw_line(60, 120, SCREEN_W - 60, 120);
     draw_centred(136, "Ready.", 2);
     pip_set_color(dim, PIP_COLOR_NONE);
-    draw_centred(200, "Press SELECT to exit", 1);
+    draw_centred(200, "Push the knob to exit", 1);
     pip_present();
 }
 
@@ -52,7 +53,7 @@ int pip_main(const pipos_startup_t *startup)
 
     for (;;) {
         if (pip_wait_event(&ev, PIP_WAIT_FOREVER) == 1 && ev.type == PIP_EV_BUTTON &&
-            ev.value == PIP_EV_PRESS && ev.code == PIP_BTN_SELECT) {
+            ev.code == PIP_BTN_PUSH && (ev.value == PIP_EV_CLICK || ev.value == PIP_EV_LONG)) {
             return 0;
         }
     }
