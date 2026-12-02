@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""make check-workflows runs Pip-OS's guard: a pasted expression fails it."""
+"""make check-workflows runs RobCo-Core's guard: a pasted expression fails it."""
 
 import os
 import subprocess

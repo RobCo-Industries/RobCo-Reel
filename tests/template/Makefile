@@ -19,6 +19,6 @@ TITLE     := $(NAME)
 VERSION   := 0.1.0
 SUBTYPE   := utility
 ICON      := icon.pbm
-ABI       := 1.4
+ABI       := 1.0
 SRCS      := src/main.c
 include $(PIPOS_SDK)/pipos-app.mk

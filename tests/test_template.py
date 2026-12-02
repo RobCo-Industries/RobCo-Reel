@@ -6,7 +6,7 @@ tools/fill_template.py and builds it through tests/template/Makefile.
 This test writes a card with the PIPOS.CFG of the spec's simulator card
 (STUDIO_CLI.md, "The simulator card"), the template launcher ROM and the
 tape. It waits for the tape's line, compares the screen with the
-template's golden image, presses SELECT and reads the exit status that
+template's golden image, pushes the list knob with dial_push and reads the exit status that
 the launcher logs.
 
 Set REEL_UPDATE_GOLDEN=1 to write the golden image from the capture, then
@@ -47,12 +47,12 @@ def test_sim_cfg_is_the_spec_text():
 def test_template_screen_and_exit(kernel_image, template_card, board, tmp_path):
     name, card = template_card
     returned = re.compile(rf"^launcher: {name}\.HTP returned (-?\d+)\r?\n", re.M)
-    # The tape waits for SELECT, so the kernel prints ev=ready only after it.
+    # The tape waits for a push, so the kernel prints ev=ready only after it.
     with booted(kernel_image, board, sd=card, wait="jump") as vm:
         vm.wait_for(READY_LINE, timeout=TIMEOUT)
         check_golden(screenshot(vm, tmp_path), GOLDEN, update_var="REEL_UPDATE_GOLDEN")
         assert not returned.findall(vm.serial), vm.serial
-        press(vm, "select")
+        press(vm, "dial_push")
         vm.wait_for(re.compile(r"@RC stage=pipos ev=ready rom=\d\n"), timeout=TIMEOUT)
         assert len(READY_LINE.findall(vm.serial)) == 1, vm.serial
         assert returned.findall(vm.serial) == ["0"], vm.serial

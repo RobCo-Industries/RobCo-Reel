@@ -124,12 +124,13 @@ $(HOST_TESTS): $(wildcard reel/include/reel/*.h)
 check-licence:
 	$(PYTHON) tools/check_licence.py
 
-# Pip-OS's guard, called as Pip-OS's Makefile calls it: a workflow line
+# RobCo-Core's guard, called as RobCo-Core's Makefile calls it: a workflow line
 # with ${{ passes only as KEY: value, so every value reaches a script
-# through env:. WORKFLOWS is set by the wiring test only.
+# through env:, and each uses: names a full commit. WORKFLOWS is set by
+# the wiring test only.
 WORKFLOWS ?= $(wildcard .github/workflows/*.yml .github/workflows/*.yaml)
 check-workflows:
-	$(PYTHON) -I $(PIP_OS)/tools/check_workflow_exprs.py $(WORKFLOWS)
+	$(PYTHON) -I $(ROBCO_CORE)/tools/check_workflow_exprs.py $(WORKFLOWS)
 
 # RobCo-Core's scripts: the CI pins, then the doc links once per pinned
 # repository, Pip-OS and the RobCo-Core inside it.

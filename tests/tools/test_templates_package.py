@@ -31,7 +31,7 @@ SPEC_INDEX = {
     "templates": [{
         "id": "holotape-c",
         "title": "Holotape in C",
-        "description": "A holotape in C that draws one screen and waits for SELECT.",
+        "description": "A holotape in C that draws one screen and ends when you push the list knob.",
         "kind": "holotape",
         "files": [
             {"path": "icon.pbm", "substitute": False},

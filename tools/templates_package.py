@@ -56,7 +56,7 @@ LICENCES = [{"paths": [""], "spdx": "MIT"}]
 TEMPLATES = {
     "holotape-c": {
         "title": "Holotape in C",
-        "description": "A holotape in C that draws one screen and waits for SELECT.",
+        "description": "A holotape in C that draws one screen and ends when you push the list knob.",
         "kind": "holotape",
     },
 }
@@ -111,7 +111,7 @@ def layout(tracked):
             raise Error(f"{tid}: its substituted files are not all tracked")
         files = []
         for p in paths:
-            why = sdk_package.name_problem(p)
+            why = sdk_package.sdk_check.name_problem(p)
             if why:
                 raise Error(f"{prefix}{p}: the path {why}")
             files.append({"path": p, "substitute": p in subst})

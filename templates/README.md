@@ -4,7 +4,7 @@ Project skeletons that `robco new` writes into a new project folder. Studio ship
 
 ## What lives here
 
-- `holotape-c`: a holotape in C. It draws one screen, logs `tape: ready` and returns 0 when SELECT is pressed.
+- `holotape-c`: a holotape in C. It draws one screen, logs `tape: ready` and returns 0 on a push of the list knob.
 
 Each template folder holds exactly the files a new project gets, laid out as they go into it, with no README and no Makefile. `robco.toml` holds the token `@NAME@`, which `robco new` replaces with the project name. The other files are copied byte for byte. `tools/fill_template.py` does the same for Reel's own tests.
 
