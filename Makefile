@@ -152,7 +152,8 @@ test-host: check-licence check-workflows tools-test check-pins check-pins-test
 # ---- QEMU tests --------------------------------------------------------------
 
 # The launcher ROM starts one tape: one build for the hello sample, one
-# for the template. tests/test_template.py writes the template's card. Pip-OS's own Makefile builds
+# for the template, one for the spin tape of tests/spin, which the hang
+# test needs. tests/test_template.py writes the template's card. Pip-OS's own Makefile builds
 # the kernel and the card, through the interface of its
 # ROM_DEVELOPMENT.md, "Using Pip-OS from another repository".
 LAUNCHER    := $(abspath $(BUILD))/launcher/ROM1.ROM
@@ -164,6 +165,8 @@ PIPOS_MAKE  := $(MAKE) --no-print-directory -C $(PIP_OS) BUILD=$(PIPOS_BUILD) PY
 launcher:
 	$(SUB_MAKE) -C tests/launcher BUILD=$(abspath $(BUILD))/launcher TAPE=HELLO.HTP
 	$(SUB_MAKE) -C tests/launcher BUILD=$(TEMPLATE_LAUNCHER_BUILD) TAPE=$(TEMPLATE_NAME).HTP
+	$(SUB_MAKE) -C tests/launcher BUILD=$(abspath $(BUILD))/launcher-spin TAPE=SPIN.HTP
+	$(SUB_MAKE) -C tests/spin BUILD=$(abspath $(BUILD))/spin
 
 kernel:
 	$(PIPOS_MAKE) kernel
