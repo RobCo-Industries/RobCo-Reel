@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ree
 - `make templates-package`: writes `templates-<version>.zip` with `sdk.json`, `templates.json`, `holotape-c/` and `LICENSES/MIT.txt`, from tracked files only. Two builds give the same bytes.
 - The `templates-package` workflow: builds the package twice on every run, and publishes it only for a pushed tag `templates-<version>`.
 - `make templates-package-check` passes: Pip-OS's checker reads the archive with its `templates` rules. The main CI and the `templates-package` workflow run it, and a tool test shows it refuses a copy with one byte changed.
+- Two QEMU tests of the hang rule, on a card with `[watchdog] hang_ms = 5000`. The template waits 12 seconds of guest time with no input, is not ended and then exits with 0 on a push. The test tape of `tests/spin` loops with no call and is ended: the kernel prints `ev=holo_kill reason=hang` and the launcher logs `returned -42`.
 
 ### Changed
 
@@ -30,3 +31,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ree
 - The `templates-package` workflow keeps the first build's checksum in `$RUNNER_TEMP`. At the repository root, it made the second build refuse the tree on every run.
 - Pip-OS pin moved to `ada823c`, which has the workflow guard `tools/check_workflow_exprs.py`, with RobCo-Core `712db81` inside it. Its new boot text that writes itself is off by default, so Reel needs no change.
 - Pip-OS pin moved to `e3b3b14`, with RobCo-Core `8cb002c` inside it. The template targets ABI 1.0: its `robco.toml` and the test build say `abi = "1.0"`, and the tape reads the push of the list knob. It returns 0 on a click or a long push of `PIP_BTN_PUSH`, and its hint reads "Push the knob to exit". The scenario taps `dial_push`. A project made from the template before must set `abi = "1.0"`, wait for `PIP_EV_CLICK` or `PIP_EV_LONG` on `PIP_BTN_PUSH` in place of SELECT, tap `dial_push` in `tests/start.toml` and take its golden image again. `make check-workflows` runs RobCo-Core's guard, and the workflow actions are pinned by full commit.
+- Pip-OS pin moved to `c799276`, with RobCo-Core `86b1ec3` inside it. The kernel now ends a tape that makes no call for `hang_ms`, 10 seconds by default. The template and the sample need no change. `docs/BUILD.md` says what a tape must do.

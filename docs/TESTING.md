@@ -42,6 +42,15 @@ sequenceDiagram
 3. Pushes the list knob with the script key `dial_push` and waits for `ev=ready`.
 4. Checks that the launcher logged exit status 0 and that no exception marker was printed.
 
+### The hang tests
+
+Two more tests in `tests/test_template.py` check the kernel's hang rule. Their card holds the simulator text plus `[watchdog]` with `hang_ms = 5000`, the smallest value the kernel allows. The simulator text itself stays as the spec gives it.
+
+- `test_template_wait_is_not_a_hang` waits for `tape: ready`, then sends `wait 12000` on the script channel, which answers after 12 seconds of guest time. It checks that no `ev=holo_kill`, no `ev=hang` and no second `ev=boot` came, and that the launcher logged no return. Then a push of the list knob ends the tape with status 0.
+- `test_spin_tape_is_ended_for_a_hang` runs the tape of `tests/spin`, which logs `tape: spinning` and loops with no call. The kernel ends it with `ev=holo_kill reason=hang`, and the launcher logs `returned -42`. It proves the rule is on in the test card, so the first test cannot pass because the rule is off.
+
+The Makefile builds the spin tape and a launcher for it with the other launchers.
+
 To write the golden image again, run the test once on one board with `REEL_UPDATE_GOLDEN=1`, look at the image, then run all four boards without it.
 
 QEMU and the tests run on Linux and macOS. They are not checked on real hardware.

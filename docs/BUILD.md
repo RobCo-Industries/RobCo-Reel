@@ -59,4 +59,8 @@ A template is copied into a user's project as it stands, so it holds no Makefile
 
 The pinned Pip-OS SDK reads `ABI`: `crt0.S` and every source get the target ABI 1.0, and its headers report ABI 1.0. A program reads the push of the list knob and the knobs, by Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/docs/ROM_DEVELOPMENT.md).
 
+## The hang rule
+
+Pip-OS ends a tape that makes no call into the kernel for `hang_ms`, 10 seconds by default, set by `[watchdog] hang_ms` in `PIPOS.CFG`. The kernel then prints `ev=holo_kill reason=hang`, and `holo_launch` returns `-PIP_ETIMEDOUT`, -42. A tape must make a call at least every `hang_ms`. A wait in `pip_wait_event` counts, also when no event comes, since each poll of the controls counts. A loop that computes for longer must make a call now and then. The spec, RobCo-Core's [PIPOS_ABI.md](https://github.com/RobCo-Industries/RobCo-Core/blob/86b1ec35d62729a42d3b0797223030a8cd97fc1b/docs/spec/PIPOS_ABI.md#hang-recovery), names no special call for this: the entry to any call and the return from it count.
+
 Reel is compiled into the tape from its sources. There is no `libreel.a` yet, because `pipos-app.mk` has no setting for an extra archive.
