@@ -2,7 +2,7 @@
 
 `make templates-package` writes `build/templates-<version>.zip`, the `templates` package that `robco new` reads. RobCo-Core's [SDK_PACKAGE.md](https://github.com/RobCo-Industries/RobCo-Core/blob/86b1ec35d62729a42d3b0797223030a8cd97fc1b/docs/spec/SDK_PACKAGE.md#the-templates-package) fixes its layout and its manifest. The version comes from `REEL_VERSION_MAJOR`, `MINOR` and `PATCH` in `reel/include/reel/reel.h`, so `0.1.0` today.
 
-No package is published yet. A release needs the owner's agreement first.
+No package is published yet.
 
 ## What the archive holds
 
