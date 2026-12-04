@@ -42,7 +42,7 @@ make test-host
 make test BOARD=raspi2b
 ```
 
-See [docs/BUILD.md](docs/BUILD.md) and [docs/TESTING.md](docs/TESTING.md). The Pip-OS SDK is described in Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/docs/ROM_DEVELOPMENT.md).
+See [docs/BUILD.md](docs/BUILD.md) and [docs/TESTING.md](docs/TESTING.md). The Pip-OS SDK is described in Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/docs/ROM_DEVELOPMENT.md).
 
 ## Licence
 

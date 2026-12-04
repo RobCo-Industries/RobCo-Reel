@@ -2,7 +2,7 @@
 
 ## Tools
 
-The same tools as Pip-OS, see Pip-OS's [BUILD.md](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/docs/BUILD.md#tools):
+The same tools as Pip-OS, see Pip-OS's [BUILD.md](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/docs/BUILD.md#tools):
 
 - GNU Make and a POSIX shell.
 - `arm-none-eabi-gcc` and binutils, for the tapes and the launcher ROM.
@@ -39,7 +39,7 @@ Pip-OS is the only submodule, in `external/pip-os`. RobCo-Core comes inside it, 
 
 ## How a tape is built
 
-A sample's `Makefile` sets the tape's name and sources, includes `reel/reel.mk`, then the Pip-OS SDK's [`pipos-app.mk`](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/sdk/pipos-app.mk). `reel.mk` adds Reel's sources to `SRCS` and its headers to the include path. The SDK compiles everything with its own flags: ARMv6, soft float, freestanding. It links with `crt0`, `holotape.ld` and `libpip.a`, seals the image as `ROBCO78` with RobCo-Core's `rimg.py` and verifies it.
+A sample's `Makefile` sets the tape's name and sources, includes `reel/reel.mk`, then the Pip-OS SDK's [`pipos-app.mk`](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/sdk/pipos-app.mk). `reel.mk` adds Reel's sources to `SRCS` and its headers to the include path. The SDK compiles everything with its own flags: ARMv6, soft float, freestanding. It links with `crt0`, `holotape.ld` and `libpip.a`, seals the image as `ROBCO78` with RobCo-Core's `rimg.py` and verifies it.
 
 ```mermaid
 flowchart LR
@@ -57,6 +57,6 @@ A template is copied into a user's project as it stands, so it holds no Makefile
 1. `tools/fill_template.py` copies `templates/holotape-c/` into `build/template/holotape-c/` and replaces `@NAME@` in `robco.toml` with `HOLOC`. It refuses a destination inside the template folder, so nothing is ever written there.
 2. Make runs `tests/template/Makefile` in that copy. It sets `NAME`, `TITLE`, `VERSION`, `SUBTYPE`, `ICON`, `ABI` and `SRCS` to the values of the template's `robco.toml`, then includes `pipos-app.mk`.
 
-The pinned Pip-OS SDK reads `ABI`: `crt0.S` and every source get the target ABI 1.0, and its headers report ABI 1.0. A program reads the push of the list knob and the knobs, by Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/e3b3b14cf6f2cffc4edbec5fe48d7dcf89562be1/docs/ROM_DEVELOPMENT.md).
+The pinned Pip-OS SDK reads `ABI`: `crt0.S` and every source get the target ABI 1.0, and its headers report ABI 1.0. A program reads the push of the list knob and the knobs, by Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/docs/ROM_DEVELOPMENT.md).
 
 Reel is compiled into the tape from its sources. There is no `libreel.a` yet, because `pipos-app.mk` has no setting for an extra archive.
