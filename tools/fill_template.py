@@ -8,8 +8,11 @@ It copies every file of <template> into <dest>, which must not exist yet
 and must not lie inside <template>. In the files of SUBSTITUTE it
 replaces every @NAME@ with <name> and changes no other byte. Any other
 token in such a file is an error. Every other file is copied byte for
-byte. It checks everything before it writes the first file. The rules
-are those of the spec, SDK_PACKAGE.md, "Tokens".
+byte. It writes the manifest, template.robco, as <name>.robco, and every
+other file under its own path. A second path whose last part ends in
+.robco, in any case, is an error. It checks everything before it writes
+the first file. The rules are those of the spec, SDK_PACKAGE.md,
+"Tokens" and "templates.json".
 
 <name> follows the project name rules: 1 to 8 characters from A to Z,
 0 to 9, _ and -. Exits 0 on success, 1 on an error, 2 on bad usage.
@@ -22,7 +25,7 @@ import sys
 # The files of each template whose tokens are replaced, by template id.
 # templates.json states the same set as "substitute": true.
 SUBSTITUTE = {
-    "holotape-c": {"robco.toml"},
+    "holotape-c": {"template.robco"},
 }
 
 # SDK_PACKAGE.md, "Tokens": a token is @, one or more of A to Z and _,
@@ -30,6 +33,9 @@ SUBSTITUTE = {
 # address, is no token and is copied as it stands.
 TOKEN_RE = re.compile(rb"@[A-Z_]+@")
 NAME_RE = re.compile(r"[A-Z0-9_-]{1,8}")
+
+# The manifest of a template. robco new writes it as NAME.robco.
+MANIFEST = "template.robco"
 
 
 class FillError(Exception):
@@ -73,11 +79,15 @@ def fill(template, dest, name, subst):
     missing = sorted(subst - set(files))
     if missing:
         raise FillError(f"substituted file missing from the template: {', '.join(missing)}")
+    for rel in files:
+        if rel != MANIFEST and rel.rsplit("/", 1)[-1].lower().endswith(".robco"):
+            raise FillError(f"templates: manifest: {rel}: only {MANIFEST} ends in .robco")
     out = {}
     for rel in files:
         with open(os.path.join(template, rel), "rb") as f:
             data = f.read()
-        out[rel] = substitute(data, name, rel) if rel in subst else data
+        target = f"{name}.robco" if rel == MANIFEST else rel
+        out[target] = substitute(data, name, rel) if rel in subst else data
     for rel, data in out.items():
         path = os.path.join(dest, *rel.split("/"))
         os.makedirs(os.path.dirname(path), exist_ok=True)

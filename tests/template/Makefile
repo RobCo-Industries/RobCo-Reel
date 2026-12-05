@@ -5,7 +5,7 @@
 #
 #   make -C <filled project> -f <this file> NAME=<name>
 #
-# The values match the template's robco.toml, as the spec's
+# The values match the template's template.robco, as the spec's
 # STUDIO_PROJECT.md, "A project that also builds with a Makefile", says.
 # The tape is build/$(NAME).HTP in the filled folder.
 HERE      := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))

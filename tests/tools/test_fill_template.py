@@ -15,8 +15,11 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fill_template  # noqa: E402
 
 # The five files the spec gives holotape-c, SDK_PACKAGE.md, "The holotape-c template".
-FILES = ["icon.pbm", "robco.toml", "src/main.c", "tests/golden/start/ready.png",
+FILES = ["icon.pbm", "src/main.c", "template.robco", "tests/golden/start/ready.png",
          "tests/start.toml"]
+# The same files in a filled folder: template.robco becomes NAME.robco.
+FILLED = ["MYTAPE.robco", "icon.pbm", "src/main.c", "tests/golden/start/ready.png",
+          "tests/start.toml"]
 
 
 def snapshot(root):
@@ -56,11 +59,13 @@ class FillTemplate(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         self.assertEqual(snapshot(TEMPLATE), before)
         got = snapshot(dest)
-        self.assertEqual(sorted(k.replace(os.sep, "/") for k in got), FILES)
-        toml = before["robco.toml"]
+        self.assertEqual(sorted(k.replace(os.sep, "/") for k in got), FILLED)
+        self.assertNotIn("template.robco", got)
+        self.assertNotIn("robco.toml", got)
+        toml = before["template.robco"]
         self.assertIn(b'name = "@NAME@"', toml)
-        self.assertEqual(got["robco.toml"], toml.replace(b"@NAME@", b"MYTAPE"))
-        for rel in FILES[2:] + FILES[:1]:
+        self.assertEqual(got["MYTAPE.robco"], toml.replace(b"@NAME@", b"MYTAPE"))
+        for rel in ["icon.pbm", "src/main.c", "tests/golden/start/ready.png", "tests/start.toml"]:
             key = rel.replace("/", os.sep)
             self.assertEqual(got[key], before[key], rel)
 
@@ -99,6 +104,32 @@ class FillTemplate(unittest.TestCase):
         dest = os.path.join(self.tmp.name, "p")
         fill_template.fill(src, dest, "AB", {"a.toml"})
         self.assertEqual(snapshot(dest)["a.toml"], text.replace(b"@NAME@", b"AB"))
+
+    def test_second_robco_file_fails(self):
+        for extra in ("a.robco", "src/x.Robco", "src/template.robco", "sub/Template.robco",
+                      "robco.ROBCO"):
+            src = os.path.join(self.tmp.name, "t" + str(abs(hash(extra))))
+            self.write(src, {"template.robco": b"x\n", extra: b"y\n"})
+            dest = os.path.join(self.tmp.name, "p")
+            with self.assertRaisesRegex(fill_template.FillError, "templates: manifest"):
+                fill_template.fill(src, dest, "AB", {"template.robco"})
+            self.assertFalse(os.path.exists(dest))
+
+    def test_folder_named_robco_passes(self):
+        src = os.path.join(self.tmp.name, "t")
+        self.write(src, {"template.robco": b"n = \"@NAME@\"\n", "x.robco/a.txt": b"a\n"})
+        dest = os.path.join(self.tmp.name, "p")
+        fill_template.fill(src, dest, "AB", {"template.robco"})
+        got = sorted(k.replace(os.sep, "/") for k in snapshot(dest))
+        self.assertEqual(got, ["AB.robco", "x.robco/a.txt"])
+
+    def test_manifest_is_written_under_the_name(self):
+        src = os.path.join(self.tmp.name, "t")
+        self.write(src, {"template.robco": b"n = \"@NAME@\"\n", "b.txt": b"b\n"})
+        dest = os.path.join(self.tmp.name, "p")
+        fill_template.fill(src, dest, "PIPES", {"template.robco"})
+        got = snapshot(dest)
+        self.assertEqual(got, {"PIPES.robco": b"n = \"PIPES\"\n", "b.txt": b"b\n"})
 
     def symlink_or_skip(self, target, link, is_dir):
         try:
