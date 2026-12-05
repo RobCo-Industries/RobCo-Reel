@@ -35,15 +35,15 @@ SPEC_INDEX = {
         "kind": "holotape",
         "files": [
             {"path": "icon.pbm", "substitute": False},
-            {"path": "robco.toml", "substitute": True},
             {"path": "src/main.c", "substitute": False},
+            {"path": "template.robco", "substitute": True},
             {"path": "tests/golden/start/ready.png", "substitute": False},
             {"path": "tests/start.toml", "substitute": False},
         ],
     }],
 }
 TRACKED = ["LICENSE", "templates/README.md", "templates/holotape-c/icon.pbm",
-           "templates/holotape-c/robco.toml", "templates/holotape-c/src/main.c",
+           "templates/holotape-c/src/main.c", "templates/holotape-c/template.robco",
            "templates/holotape-c/tests/golden/start/ready.png",
            "templates/holotape-c/tests/start.toml"]
 

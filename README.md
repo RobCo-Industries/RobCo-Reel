@@ -26,7 +26,7 @@ What does not exist yet:
 | Folder | Holds |
 |---|---|
 | [`reel/`](reel/) | The runtime that tapes link |
-| [`templates/`](templates/) | Project skeletons for `robco new` |
+| [`templates/`](templates/) | Project skeletons for `robco new`. Each holds its manifest as `template.robco`, which a new project gets as `NAME.robco` |
 | [`samples/`](samples/) | Small tapes that use Reel |
 | [`gen/`](gen/) | Skeleton files Studio's asset packer fills |
 | `tests/` | Host tests, the QEMU tests and their launcher ROM |
@@ -42,7 +42,7 @@ make test-host
 make test BOARD=raspi2b
 ```
 
-See [docs/BUILD.md](docs/BUILD.md) and [docs/TESTING.md](docs/TESTING.md). The Pip-OS SDK is described in Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/c799276057eeb831de22efc1e950a1c6ecf6028f/docs/ROM_DEVELOPMENT.md).
+See [docs/BUILD.md](docs/BUILD.md) and [docs/TESTING.md](docs/TESTING.md). The Pip-OS SDK is described in Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/98926b10b3b4d8cb0a65ab49a08bf60917b125ef/docs/ROM_DEVELOPMENT.md).
 
 ## Licence
 
