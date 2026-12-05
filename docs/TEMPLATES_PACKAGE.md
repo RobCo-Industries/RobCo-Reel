@@ -39,7 +39,7 @@ flowchart LR
 - The file name against the `name` and `version` of `sdk.json`, and every entry name.
 - The fields of `sdk.json`: no `abi`, `tools` or `firmware`, the three `formats`, `built_from` with `RobCo-Reel` alone, MIT for every path.
 - Each file's size and SHA-256 against `files`, its CRC, and no file left unlisted.
-- `templates.json` against the spec, the `holotape-c` entry and its `robco.toml` and `tests/start.toml` byte for byte.
+- `templates.json` against the spec, the `holotape-c` entry and its `template.robco` and `tests/start.toml` byte for byte.
 - The layout: `templates.json`, `LICENSES/MIT.txt` and one folder per template, nothing else.
 - No checkout path, build folder, home folder or user name in any file.
 

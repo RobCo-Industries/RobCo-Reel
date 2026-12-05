@@ -26,7 +26,7 @@ What does not exist yet:
 | Folder | Holds |
 |---|---|
 | [`reel/`](reel/) | The runtime that tapes link |
-| [`templates/`](templates/) | Project skeletons for `robco new` |
+| [`templates/`](templates/) | Project skeletons for `robco new`. Each holds its manifest as `template.robco`, which a new project gets as `NAME.robco` |
 | [`samples/`](samples/) | Small tapes that use Reel |
 | [`gen/`](gen/) | Skeleton files Studio's asset packer fills |
 | `tests/` | Host tests, the QEMU tests and their launcher ROM |

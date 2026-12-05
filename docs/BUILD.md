@@ -54,8 +54,8 @@ flowchart LR
 
 A template is copied into a user's project as it stands, so it holds no Makefile. Reel builds it the way a new project would be made:
 
-1. `tools/fill_template.py` copies `templates/holotape-c/` into `build/template/holotape-c/` and replaces `@NAME@` in `robco.toml` with `HOLOC`. It refuses a destination inside the template folder, so nothing is ever written there.
-2. Make runs `tests/template/Makefile` in that copy. It sets `NAME`, `TITLE`, `VERSION`, `SUBTYPE`, `ICON`, `ABI` and `SRCS` to the values of the template's `robco.toml`, then includes `pipos-app.mk`.
+1. `tools/fill_template.py` copies `templates/holotape-c/` into `build/template/holotape-c/` and replaces `@NAME@` in `template.robco` with `HOLOC`. It writes that file as `HOLOC.robco`, the manifest of the filled project, and every other file under its own path. A path in a template holds no token, so the template names its manifest `template.robco`. It refuses a destination inside the template folder, so nothing is ever written there.
+2. Make runs `tests/template/Makefile` in that copy. It sets `NAME`, `TITLE`, `VERSION`, `SUBTYPE`, `ICON`, `ABI` and `SRCS` to the values of the template's manifest, then includes `pipos-app.mk`.
 
 The pinned Pip-OS SDK reads `ABI`: `crt0.S` and every source get the target ABI 1.0, and its headers report ABI 1.0. A program reads the push of the list knob and the knobs, by Pip-OS's [ROM_DEVELOPMENT.md](https://github.com/RobCo-Industries/Pip-OS/blob/98926b10b3b4d8cb0a65ab49a08bf60917b125ef/docs/ROM_DEVELOPMENT.md).
 
